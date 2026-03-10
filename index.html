@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hive | Online Clothing Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink:#f7c9d3;
+--pink2:#f2a9bb;
+--brown:#5a3a2e;
+--light:#fff7f9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Outfit',sans-serif;
+background:var(--light);
+color:#333;
+overflow-x:hidden;
+}
+
+h1,h2,h3,.logo{font-family:'DM Serif Display',serif}
+
+/* flying bees */
+.bee{position:fixed;font-size:22px;animation:fly 18s linear infinite;opacity:0.9}
+.bee:nth-child(1){top:12%;left:-40px}
+.bee:nth-child(2){top:52%;left:-60px;animation-delay:6s}
+.bee:nth-child(3){top:78%;left:-30px;animation-delay:12s}
+
+@keyframes fly{0%{transform:translateX(0)}100%{transform:translateX(110vw)}}
+
+header{
+background:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 3px 14px rgba(0,0,0,0.06);
+position:sticky;top:0;z-index:1000
+}
+
+.logo{font-size:32px;color:var(--brown)}
+
+nav a{margin-left:25px;text-decoration:none;color:#444;font-weight:500;position:relative}
+
+nav a::after{content:"";position:absolute;width:0;height:2px;background:var(--pink2);bottom:-4px;left:0;transition:0.3s}
+nav a:hover::after{width:100%}
+
+.hero{padding:100px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+
+.hero h1{font-size:56px;color:var(--brown);margin-bottom:20px}
+.hero p{font-size:18px;margin-bottom:30px;line-height:1.6}
+
+.btn{padding:14px 28px;background:var(--brown);color:white;border-radius:30px;text-decoration:none;margin-right:15px;font-weight:600;transition:0.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 18px rgba(0,0,0,0.15)}
+.btn.secondary{background:var(--pink2)}
+
+.hero img{width:100%;border-radius:22px;transition:0.5s}
+.hero img:hover{transform:scale(1.05)}
+
+.section{padding:80px 8%;text-align:center}
+.section h2{font-size:40px;margin-bottom:20px;color:var(--brown)}
+
+/* product carousel */
+.carousel{margin-top:40px;position:relative;overflow:hidden}
+.carousel-track{display:flex;transition:transform 0.5s ease}
+
+.product{
+min-width:260px;margin:15px;background:white;padding:20px;border-radius:16px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);transition:0.3s;text-align:center
+}
+
+.product img{width:100%;border-radius:12px;margin-bottom:10px}
+.product:hover{transform:translateY(-6px) scale(1.02)}
+
+.price{font-weight:600;margin-bottom:10px}
+
+.order-btn{
+display:inline-block;margin-top:10px;padding:10px 18px;border-radius:25px;background:var(--brown);color:white;text-decoration:none;font-size:14px;transition:0.3s
+}
+
+.order-btn:hover{background:var(--pink2);transform:translateY(-2px)}
+
+.carousel-buttons{margin-top:15px}
+.carousel-buttons button{padding:10px 16px;margin:4px;border:none;border-radius:20px;background:var(--brown);color:white;cursor:pointer}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;margin-top:40px}
+.review{background:white;padding:25px;border-radius:14px;box-shadow:0 10px 18px rgba(0,0,0,0.07);transition:0.3s}
+.review:hover{transform:translateY(-4px)}
+
+/* social */
+.social{background:#fff;padding:60px 8%;text-align:center}
+.social-links{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.social-links a{text-decoration:none;background:var(--pink);padding:12px 20px;border-radius:30px;color:#333;font-weight:500;transition:0.3s}
+.social-links a:hover{transform:translateY(-3px);background:var(--pink2)}
+
+.whatsapp{background:var(--brown);color:white;padding:80px 8%;text-align:center}
+.whatsapp a{display:inline-block;margin-top:25px;padding:16px 34px;background:#25D366;color:white;text-decoration:none;border-radius:40px;font-weight:600;font-size:17px}
+
+footer{padding:35px;text-align:center;font-size:14px;background:white;margin-top:40px}
+</style>
+</head>
+
+<body>
+
+<div class="bee">🐝</div>
+<div class="bee">🐝</div>
+<div class="bee">🐝</div>
+
+<header>
+<div class="logo">🐝 The Hive</div>
+<nav>
+<a href="#shop">Shop</a>
+<a href="#reviews">Reviews</a>
+<a href="#social">Social</a>
+<a href="#contact">Order</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>Your Style Lives In The Hive</h1>
+<p>Curated fashion drops for bold Bees. Claim your honey before someone else grabs it.</p>
+<a class="btn" href="#shop">Explore Drops</a>
+<a class="btn secondary" href="#contact">Order via WhatsApp</a>
+</div>
+<img src="https://images.unsplash.com/photo-1520975922327-2c5b1d4e0f8b">
+</section>
+
+<section class="section" id="shop">
+<h2>Trending Honey Drops</h2>
+
+<div class="carousel">
+<div class="carousel-track" id="carouselTrack">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+<h3>Pink Cardigan</h3>
+<p class="price">KSh 1,200</p>
+<a class="order-btn" onclick="orderProduct('Pink Cardigan','1200')">Order Now</a>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1544441893-675973e31985">
+<h3>Denim Jacket</h3>
+<p class="price">KSh 1,800</p>
+<a class="order-btn" onclick="orderProduct('Denim Jacket','1800')">Order Now</a>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070">
+<h3>Street Hoodie</h3>
+<p class="price">KSh 1,400</p>
+<a class="order-btn" onclick="orderProduct('Street Hoodie','1400')">Order Now</a>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<h3>Minimal Tee</h3>
+<p class="price">KSh 900</p>
+<a class="order-btn" onclick="orderProduct('Minimal Tee','900')">Order Now</a>
+</div>
+
+</div>
+</div>
+
+<div class="carousel-buttons">
+<button onclick="move(-1)">◀</button>
+<button onclick="move(1)">▶</button>
+</div>
+</section>
+
+<section class="section" id="reviews">
+<h2>Bee Reviews</h2>
+
+<div class="reviews">
+<div class="review">
+<p>"Got my hoodie from The Hive. Quality is insane 🐝🔥"</p>
+<strong>— Aisha</strong>
+</div>
+
+<div class="review">
+<p>"Fast delivery and unique pieces. Definitely shopping again."</p>
+<strong>— Brian</strong>
+</div>
+
+<div class="review">
+<p>"The honey drops sell fast but worth it every time."</p>
+<strong>— Sharon</strong>
+</div>
+</div>
+</section>
+
+<section class="social" id="social">
+<h2>Join The Hive Community</h2>
+<p>Follow our drops and connect with us.</p>
+
+<div class="social-links">
+<a href="#">Instagram: @shopthehive254</a>
+<a href="#">TikTok: @thehive254</a>
+<a href="#">Facebook: The Hive Clothing</a>
+<a href="https://wa.me/254718054579">WhatsApp: +254 718 054579</a>
+</div>
+</section>
+
+<section class="whatsapp" id="contact">
+<h2>Secure Your Honey Now</h2>
+<p>Chat with us instantly on WhatsApp.</p>
+<a href="https://wa.me/254718054579">Message The Hive</a>
+</section>
+
+<footer>
+© 2026 The Hive • Online Clothing Store 🐝
+</footer>
+
+<script>
+
+let position=0
+function move(direction){
+const track=document.getElementById('carouselTrack')
+position+=direction*280
+track.style.transform=`translateX(${-position}px)`
+}
+
+function orderProduct(name,price){
+
+let customerName=prompt("Enter your name:")
+let location=prompt("Pickup location or delivery area:")
+
+let message=`Hello Hive 🐝 I want to order:%0A%0AProduct: ${name}%0APrice: KSh ${price}%0AName: ${customerName}%0ALocation: ${location}`
+
+window.open(`https://wa.me/254718054579?text=${message}`)
+
+}
+
+</script>
+
+</body>
+</html>
